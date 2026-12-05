@@ -7,6 +7,7 @@ import JsonLd from "./components/JsonLd";
 const lexend = Lexend({
   subsets: ["latin"],
   variable: "--font-lexend",
+  display: "swap",
 });
 
 const baseUrl = "https://badrudev.vercel.app";
@@ -78,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={lexend.variable} suppressHydrationWarning>
       <head>
         <JsonLd />
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -89,7 +90,7 @@ export default function RootLayout({
           content="QyRZ8y2-AMoKjsU-iuXpfcvWCaluJgh6ti-XaeK_sHY"
         />
       </head>
-      <body className={lexend.variable}>
+      <body>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-[var(--accent-foreground)] focus:rounded-md"

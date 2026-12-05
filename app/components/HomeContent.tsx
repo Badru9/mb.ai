@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { useReducedMotion } from "motion/react";
 import { useEffect, useSyncExternalStore } from "react";
 import About from "./About";
 import Contact from "./Contact";
@@ -27,6 +28,7 @@ function useHasFinePointer() {
 
 export default function HomeContent() {
   const hasFinePointer = useHasFinePointer();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -48,7 +50,7 @@ export default function HomeContent() {
       <Projects />
       <About />
       <Contact />
-      {hasFinePointer && (
+      {hasFinePointer && !prefersReducedMotion && (
         <SmoothCursor
           size={16}
           rotateOnMove={true}

@@ -59,46 +59,26 @@ export default function Hero() {
       id: 4,
       name: "hireMeButton",
       content: (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5, delay: 0.8 },
-          }}
-          className="space-x-4 flex items-center"
-        >
-          {/* <Button size="lg" aria-label="hire-me-button">
-            Hire Me
-          </Button> */}
+        <div className="flex items-center">
           <TerminalCard command="npx hire badrudev" language="bash" />
-        </motion.div>
+        </div>
       ),
     },
   ];
 
   return (
     <section className="flex min-h-svh flex-col items-center justify-center px-4 pb-12 pt-24 sm:px-8 sm:pt-28">
-      <motion.div
-        className="flex w-full max-w-7xl flex-col items-center text-center space-y-6"
-        initial={{ opacity: 0, y: -100 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.5, delay: 0.3 },
-        }}
-        viewport={{ once: true }}
-      >
+      <div className="flex w-full max-w-7xl flex-col items-center text-center space-y-6">
         {heroContents.map((item, index) => (
           <motion.div
             key={item.id}
-            initial={{ opacity: 0, y: -20 }}
+            // The name is the LCP element: keep it visible from the first paint and only slide it.
+            initial={item.name === "name" ? { y: 24 } : { opacity: 0, y: 16 }}
             animate={{
               opacity: 1,
               y: 0,
-              transition: { duration: 0.5, delay: 0.3 + index * 0.2 },
+              transition: { duration: 0.5, delay: 0.05 + index * 0.08 },
             }}
-            aria-label={`aria-label-${item.name}`}
           >
             {item.content}
           </motion.div>
@@ -136,7 +116,7 @@ export default function Hero() {
             See More Projects
             </Button>
             </motion.div> */}
-      </motion.div>
+      </div>
     </section>
   );
 }

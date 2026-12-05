@@ -1,3 +1,4 @@
+import { LockSimpleIcon } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 
 export const metadata = {
@@ -9,7 +10,7 @@ export default function ConfidentialPage() {
   return (
     <main className='min-h-screen w-full flex flex-col items-center justify-center px-6 text-center gap-6'>
       <div className='flex flex-col items-center gap-4 max-w-md'>
-        <span className='text-5xl'>🔒</span>
+        <LockSimpleIcon size={56} weight='duotone' aria-hidden />
         <h1 className='text-3xl font-bold tracking-tighter uppercase font-lexend'>
           Confidential Project
         </h1>
@@ -20,7 +21,7 @@ export default function ConfidentialPage() {
         </p>
         <Link
           href='/'
-          className='mt-4 px-6 py-3 rounded-full border border-current text-sm uppercase tracking-widest hover:bg-foreground hover:text-background transition-colors duration-300'
+          className='mt-4 inline-flex min-h-11 items-center px-6 py-3 rounded-full border border-current text-sm uppercase tracking-widest hover:bg-foreground hover:text-background transition-colors duration-300'
         >
           ← Back to Home
         </Link>

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/purity */
 "use client";
 
-import { motion, useSpring } from "framer-motion";
+import { motion, useSpring } from "motion/react";
 import { FC, useEffect, useRef, useState } from "react";
 // Utility function 'cn' (classnames) - implemented directly to resolve import error
 function cn(...inputs: (string | undefined | null | boolean)[]) {
@@ -130,9 +130,7 @@ export function SmoothCursor({
   onCursorLeave,
   disabled = false,
 }: SmoothCursorProps) {
-  const [isMoving, setIsMoving] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [isClicking, setIsClicking] = useState(false);
   const [trail, setTrail] = useState<Position[]>([]);
 
   const lastMousePos = useRef<Position>({ x: 0, y: 0 });
@@ -241,11 +239,9 @@ export function SmoothCursor({
         previousAngle.current = currentAngle;
 
         scale.set(0.95);
-        setIsMoving(true);
 
         const timeout = setTimeout(function () {
           scale.set(1);
-          setIsMoving(false);
         }, 150);
 
         return function () {
@@ -268,14 +264,12 @@ export function SmoothCursor({
 
     const handleMouseDown = function () {
       if (scaleOnClick) {
-        setIsClicking(true);
         scale.set(0.8);
       }
     };
 
     const handleMouseUp = function () {
       if (scaleOnClick) {
-        setIsClicking(false);
         scale.set(1);
       }
     };

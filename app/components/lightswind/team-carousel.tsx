@@ -3,7 +3,7 @@
 
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { motion, AnimatePresence, TargetAndTransition } from "framer-motion";
+import { motion, AnimatePresence, TargetAndTransition } from "motion/react";
 import { cn } from "@/app/lib/utils";
 
 export interface TeamMember {

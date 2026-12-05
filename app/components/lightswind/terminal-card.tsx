@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from "react";
 import { Copy, Terminal, Check } from "lucide-react";
 import { cn } from "@/app/lib/utils";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { toast } from "@heroui/react";
 
 type TerminalCardProps = {
@@ -18,9 +18,11 @@ const TerminalCard: React.FC<TerminalCardProps> = ({ command, className }) => {
   const [displayedText, setDisplayedText] = useState("");
   const [index, setIndex] = useState(0);
   const [isComplete, setIsComplete] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
-  // Typing animation logic
+  // Typing animation logic (skipped entirely when the user prefers reduced motion)
   useEffect(() => {
+    if (prefersReducedMotion) return;
     let timeout: NodeJS.Timeout;
 
     if (index < command.length) {
@@ -38,7 +40,7 @@ const TerminalCard: React.FC<TerminalCardProps> = ({ command, className }) => {
     }
 
     return () => clearTimeout(timeout);
-  }, [index, command]);
+  }, [index, command, prefersReducedMotion]);
 
   // Copy handler
   const handleCopy = async () => {
@@ -83,7 +85,7 @@ const TerminalCard: React.FC<TerminalCardProps> = ({ command, className }) => {
 
       {/* Content */}
       <div className="text-xs font-mono p-3.5 bg-zinc-900 text-zinc-100 dark:bg-zinc-950 max-h-[300px] overflow-auto select-text">
-        {isComplete ? (
+        {isComplete || prefersReducedMotion ? (
           <pre className="whitespace-pre-wrap m-0 p-0 font-mono text-xs">
             <span className="text-emerald-400 mr-2">$</span>
             {command}
