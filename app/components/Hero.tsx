@@ -51,7 +51,7 @@ export default function Hero() {
           I build production-ready web apps with React, Next.js, TypeScript,
           Tailwind, Laravel, and Express, handling everything from responsive UI
           and API integration to booking flows, payment modules, reporting
-          dashboards, and squashing bugs once the&apos;re live.
+          dashboards, and squashing bugs once they&apos;re live.
         </p>
       ),
     },
@@ -78,7 +78,7 @@ export default function Hero() {
   ];
 
   return (
-    <section className="flex min-h-svh flex-col items-center justify-center px-4 pb-12 pt-24 sm:p-8">
+    <section className="flex min-h-svh flex-col items-center justify-center px-4 pb-12 pt-24 sm:px-8 sm:pt-28">
       <motion.div
         className="flex w-full max-w-7xl flex-col items-center text-center space-y-6"
         initial={{ opacity: 0, y: -100 }}

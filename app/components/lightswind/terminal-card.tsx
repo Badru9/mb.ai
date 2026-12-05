@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Copy, Terminal, Check } from "lucide-react";
 import { cn } from "@/app/lib/utils";
 import { motion } from "framer-motion";
-import { toast } from "sonner";
+import { toast } from "@heroui/react";
 
 type TerminalCardProps = {
   command: string;
@@ -41,17 +41,21 @@ const TerminalCard: React.FC<TerminalCardProps> = ({ command, className }) => {
   }, [index, command]);
 
   // Copy handler
-  const handleCopy = () => {
-    navigator.clipboard.writeText(command);
-    setCopied(true);
-    toast.success("Copied to clipboard");
-    setTimeout(() => setCopied(false), 1500);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopied(true);
+      toast("Copied to clipboard", { variant: "success" });
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      toast("Couldn't copy to clipboard", { variant: "danger" });
+    }
   };
 
   return (
     <div
       className={cn(
-        "border rounded-xl backdrop-blur-md min-w-[300px] max-w-full overflow-hidden shadow-sm",
+        "border rounded-xl backdrop-blur-md w-full min-w-0 sm:min-w-[300px] max-w-full overflow-hidden shadow-sm",
         "bg-zinc-50 border-zinc-200 text-zinc-900",
         "dark:bg-zinc-950 dark:border-zinc-800 dark:text-zinc-100",
         className,
@@ -64,7 +68,8 @@ const TerminalCard: React.FC<TerminalCardProps> = ({ command, className }) => {
           <span>Terminal</span>
         </div>
         <button
-          className="p-1 rounded-md transition hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          type="button"
+          className="relative -m-1.5 p-2.5 rounded-md transition after:absolute after:-inset-1.5 after:content-[''] hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
           onClick={handleCopy}
           aria-label="Copy to clipboard"
         >

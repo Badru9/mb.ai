@@ -16,7 +16,7 @@ export default function Projects() {
       id: "1",
       name: "Fotohokkie Booking Platform",
       role: "Fullstack Booking System",
-      image: "images/fotohokkie.webp",
+      image: "/images/fotohokkie.webp",
       bio: "A photobooth booking platform with Midtrans payment gateway integration for dynamic QRIS transactions, built using Next.js and ExpressJS.",
       href: "https://fotohokkie.id",
     },
@@ -24,7 +24,7 @@ export default function Projects() {
       id: "2",
       name: "Fotohokkie Analytics Dashboard",
       role: "Management Dashboard",
-      image: "images/dashboard-fotohokkie.webp",
+      image: "/images/dashboard-fotohokkie.webp",
       bio: "An internal reporting system tracking Rp18.6 billion in annual transaction value, engineered with Next.js, HeroUI, and PostgreSQL.",
       href: "/confidential",
     },
@@ -32,7 +32,7 @@ export default function Projects() {
       id: "3",
       name: "NeedABeauty POS",
       role: "Mobile Point of Sale",
-      image: "images/needabeauty.jpg",
+      image: "/images/needabeauty.jpg",
       bio: "A mobile cashier application featuring open bill management and hold transaction states for front-desk operations, built with Flutter.",
       href: "/confidential",
     },
@@ -40,7 +40,7 @@ export default function Projects() {
     //   id: "4",
     //   name: "INTANET Attendance",
     //   role: "Location-based Mobile App",
-    //   image: "images/intanet-attendance.jpg",
+    //   image: "/images/intanet-attendance.jpg",
     //   bio: "A field technician attendance tracker with geolocation and leave request workflows, built using React Native Expo.",
     //   href: "/confidential",
     // },
@@ -48,18 +48,23 @@ export default function Projects() {
       id: "5",
       name: "AI Lecturer Assistant",
       role: "RAG-LLM Web Application",
-      image: "images/chatbot.jpg",
+      image: "/images/chatbot.jpg",
       bio: "A virtual assistant leveraging Retrieval-Augmented Generation with the Gemini API, Next.js, and pgvector in PostgreSQL.",
       href: "https://chatbot-hazel-one-96.vercel.app",
     },
   ];
 
   const onCardClick = (member: ProjectTypes) => {
-    router.push(member.href || "/confidential");
+    const href = member.href || "/confidential";
+    if (/^https?:\/\//.test(href)) {
+      window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    router.push(href);
   };
 
   return (
-    <motion.div
+    <motion.section
       initial={{ opacity: 0, y: 100 }}
       whileInView={{
         opacity: 1,
@@ -68,7 +73,7 @@ export default function Projects() {
       }}
       viewport={{ once: true, margin: "100px" }}
       id="projects"
-      className="flex flex-col w-full items-center justify-center my-10"
+      className="flex w-full scroll-mt-20 flex-col items-center justify-center py-16 sm:py-24"
     >
       <div className="flex items-center flex-col justify-center w-full space-y-6">
         <h2 className="text-2xl font-bold uppercase tracking-tighter sm:text-3xl">
@@ -77,6 +82,7 @@ export default function Projects() {
         <TeamCarousel
           members={projects}
           cardWidth={400}
+          ariaLabel="Projects"
           grayscaleEffect={false}
           onCardClick={onCardClick}
           showDots={false}
@@ -84,6 +90,6 @@ export default function Projects() {
           cardClassName="shadow-lg"
         />
       </div>
-    </motion.div>
+    </motion.section>
   );
 }
