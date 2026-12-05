@@ -32,6 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# large binary assets (3D models, archives) — host them outside the repo
+/models/
+*.rar
+*.fbx
 
 # vercel
 .vercel
